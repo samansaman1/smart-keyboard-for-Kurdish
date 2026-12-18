@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kurdology AI • تەختەکلیلی زیرەک</title>
+
+<link rel="stylesheet" href="style.css">
+<body>
+<header>
+<div class="bar">
+<div class="logo">
+<svg viewBox="0 0 44 44">
+<rect fill="#6744df" width="44" height="44" rx="13"/>
+<path fill="white" d="M10 33Q12 8 35 10Q34 29 17 30L29 16Z"/>
+<path fill="#ffdc85" d="M11 6l1.6 4.4L17 12l-4.4 1.6L11 18l-1.6-4.4L5 12l4.4-1.6Z"/>
+</svg>
+<span dir="ltr">Kurdology <em>AI</em>
+</span>
+</div>
+<nav>
+<button class="on" data-i="keyboard">تەختەکلیل</button>
+<button data-i="chat">گفتوگۆ</button>
+<button data-i="book">بەشی مامۆستا</button>
+<button data-i="quiz">تاقیکردنەوە</button>
+</nav>
+<div class="tools"><button id="screen" class="icon" data-i="screen" title="پڕی شاشە"></button>
+<button id="help" data-i="help">ڕێنمایی</button>
+</div></div>
+</header>
+<main>
+<div class="intro">
+<h1 id="title">
+</h1>
+<p id="sub">
+</p>
+</div>
+<section class="grid">
+<div class="card">
+<div class="row head">
+<b class="line" data-i="pen">دەقەکەت</b>
+<div class="tools">
+<button id="demo" data-i="refresh">نموونە</button>
+<select id="dial" aria-label="زاراوە">
+<option>سۆرانی</option>
+<option>بادینی</option>
+</select>
+</div>
+</div>
+<div class="field">
+<div id="marks" aria-hidden="true">
+</div>
+<textarea id="editor" aria-label="دەقەکەت" placeholder="لێرە بنووسە…" spellcheck="false">
+</textarea>
+</div>
+<div class="row foot">
+<div class="tools">
+<button class="icon active" id="toggle" title="تەختەکلیل" data-i="keyboard">
+</button>
+<button class="icon" id="copy" title="کۆپیکردن" data-i="copy">
+</button>
+<button class="icon" id="undo" title="گەڕاندنەوە" data-i="undo">
+</button>
+<button class="icon" id="clearText" title="سڕینەوە" data-i="trash">
+</button>
+</div>
+<span id="stats">
+</span>
+</div>
+<div class="keys" id="keys">
+</div>
+</div>
+<aside class="card">
+<div class="row head">
+<b class="line" data-i="spark">پێشنیارەکان</b>
+<strong class="count" id="count">
+</strong>
+</div>
+<div aria-live="polite" id="items">
+</div>
+<button id="all" class="primary all" data-i="check">هەمووی ڕاست بکەرەوە</button>
+</aside>
+</section>
+<section class="card pad chatPage" hidden>
+<div class="row wrap">
+<select id="source" aria-label="زاراوەی نێرەر">
+<option>بادینی</option>
+<option>سۆرانی</option>
+</select>
+<b id="target">
+</b>
+<button id="resetChat">دەستپێکردنەوە</button>
+</div>
+<div class="transcript" id="historyBox">
+</div>
+<div class="line wrap" id="phrases">
+</div>
+<textarea id="msg" aria-label="پەیام" placeholder="پەیامێک بنووسە…">
+</textarea>
+<div id="live" aria-live="polite">
+</div>
+<button id="send" class="primary">ناردن لە تاقیکردنەوەدا</button>
+</section>
+<section class="card pad teacherPage" hidden>
+<form id="teacher">
+<div class="row wrap">
+<b>فەرهەنگی مامۆستا</b>
+<select id="lang" aria-label="زاراوەی مامۆستا">
+<option>سۆرانی</option>
+<option>بادینی</option>
+</select>
+</div>
+<label>ناوی مامۆستا<input id="author" required placeholder="ناوت بنووسە">
+</label>
+<label>وشەی نووسراو<input required id="original" placeholder="لینک">
+</label>
+<label>ڕێنووسی دروست یان هاوتای کوردی<input required id="correct" placeholder="بەستەر">
+</label>
+<label>پێناسە<input id="meaning" required>
+</label>
+<label>نموونە<input id="example" required>
+</label>
+<button class="primary">پاشەکەوتکردن</button>
+<p id="saveStatus">تۆمارەکان تەنها لەم وێبگەڕەدا دەمێننەوە.</p>
+</form>
+<div id="entries">
+</div>
+</section>
+<section hidden class="pad card quiz">
+<div class="row"><b id="qnum"></b><button id="restart" data-i="refresh">لە سەرەتاوە</button></div>
+<progress id="meter" max="5" value="0"></progress>
+<h2 id="question"></h2><div id="options"></div>
+<div id="feedback" aria-live="polite"></div>
+<button class="primary" id="nextQ" hidden>پرسیاری دواتر</button>
+</section>
+<footer>وەشانی تاقیکردنەوە • بە یاسا و فەرهەنگێکی سنووردار کار دەکات</footer>
+</main>
+<dialog id="modal">
+<div class="row">
+<b id="heading">
+</b>
+<button class="icon" onclick="modal.close()" data-i="x" title="داخستن">
+</button>
+</div>
+<div id="desc">
+</div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
